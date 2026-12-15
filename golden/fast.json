@@ -1,0 +1,21 @@
+{
+  "mode": "fast",
+  "modelId": "b3f753bc77d558f4",
+  "modelSha256": "bb82c35597c55f43b612b067da73c4408fc6bef75260e77ec80b868656056641",
+  "bpeSha256": "870f4e2baa6b683221fa52004d5d6f40ab8c9d31961617304b78c910c2c3caf2",
+  "text": "Rain on glass. 🌊",
+  "ids": [
+    50170,
+    327,
+    5253,
+    15,
+    22692,
+    223,
+    221
+  ],
+  "payload": "fe7ff47b1ef6eb78",
+  "fingerprint": "e0aee3b684df82e179159ad6f2379b8615782ed332e5eab0fcd0813376befaf5",
+  "layers": 6,
+  "width": 128,
+  "vocab": 50304
+}

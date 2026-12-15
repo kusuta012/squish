@@ -1,0 +1,657 @@
+{
+  "manifest": "f6172a6fd90aa0947af7ba5f8e015fbf7c96a503431439c865244c52c80addd0",
+  "runs": 3,
+  "host": [
+    "darwin",
+    "arm64",
+    "Apple M5"
+  ],
+  "versions": {
+    "node": "v26.15.0",
+    "zlib": "1.2.12",
+    "brotli": "1.2.1",
+    "zstd": "1.6.0",
+    "chrome": "156.0.8078.4"
+  },
+  "rows": [
+    {
+      "codec": "V3-1-fast-WebGPU",
+      "case": "short",
+      "size": 20,
+      "backend": "WebGPU",
+      "workers": false,
+      "fingerprint": "e0aee3b684df82e179159ad6f2379b8615782ed332e5eab0fcd0813376befaf5",
+      "bytes": 26,
+      "method": "fast",
+      "sha256": "ac37256aabc88ea9b16f9cda1c9fa1bac3af73d6ebe62ddc49edc69d499b825d",
+      "mixed": false,
+      "neuralBytes": 26,
+      "rawBytes": 22,
+      "tokens": 6,
+      "encodeMs": [
+        2.4349999986588955,
+        2.25,
+        2.139999996870756
+      ],
+      "decodeMs": [
+        10.160000000149012,
+        9.074999999254942,
+        9.365000002086163
+      ],
+      "ratio": 0.7692307692307693,
+      "bpb": 10.4,
+      "encodeKBps": 8.88888888888889,
+      "decodeKBps": 2.135611318264257
+    },
+    {
+      "codec": "V3-1-fast-WebGPU",
+      "case": "prose",
+      "size": 3000,
+      "backend": "WebGPU",
+      "workers": false,
+      "fingerprint": "e0aee3b684df82e179159ad6f2379b8615782ed332e5eab0fcd0813376befaf5",
+      "bytes": 509,
+      "method": "fast",
+      "sha256": "481285bd01b4001a760b5d193c7ea40225f10ba89770ec6647d914f86388cfc9",
+      "mixed": false,
+      "neuralBytes": 509,
+      "rawBytes": 1365,
+      "tokens": 702,
+      "encodeMs": [
+        98.25499999895692,
+        97.10000000149012,
+        96.23999999836087
+      ],
+      "decodeMs": [
+        204.30000000074506,
+        206.36499999836087,
+        204.26000000163913
+      ],
+      "ratio": 5.893909626719057,
+      "bpb": 1.3573333333333333,
+      "encodeKBps": 30.895983521667986,
+      "decodeKBps": 14.684287811987565
+    },
+    {
+      "codec": "V3-1-fast-WebGPU",
+      "case": "night-train",
+      "size": 547,
+      "backend": "WebGPU",
+      "workers": false,
+      "fingerprint": "e0aee3b684df82e179159ad6f2379b8615782ed332e5eab0fcd0813376befaf5",
+      "bytes": 113,
+      "method": "fast",
+      "sha256": "cbd5c5bfd7d65e1589cc545025073fdf9a7f140dd5c97ef3b4e28af9d0c5e246",
+      "mixed": false,
+      "neuralBytes": 113,
+      "rawBytes": 329,
+      "tokens": 128,
+      "encodeMs": [
+        18.030000001192093,
+        17.49500000104308,
+        18.060000002384186
+      ],
+      "decodeMs": [
+        134.92499999701977,
+        136.14000000059605,
+        134.32499999925494
+      ],
+      "ratio": 4.84070796460177,
+      "bpb": 1.6526508226691041,
+      "encodeKBps": 30.338325011859894,
+      "decodeKBps": 4.054104132014691
+    },
+    {
+      "codec": "V3-1-fast-WebGPU",
+      "case": "tide-pool",
+      "size": 318,
+      "backend": "WebGPU",
+      "workers": false,
+      "fingerprint": "e0aee3b684df82e179159ad6f2379b8615782ed332e5eab0fcd0813376befaf5",
+      "bytes": 86,
+      "method": "fast",
+      "sha256": "47608bf993607995d0445645c985f710484af1cd8399331b20542b1aa667d8d1",
+      "mixed": false,
+      "neuralBytes": 86,
+      "rawBytes": 195,
+      "tokens": 85,
+      "encodeMs": [
+        12.559999998658895,
+        11.810000002384186,
+        12.369999997317791
+      ],
+      "decodeMs": [
+        77.64999999850988,
+        75.81499999761581,
+        79.24000000208616
+      ],
+      "ratio": 3.697674418604651,
+      "bpb": 2.1635220125786163,
+      "encodeKBps": 25.70735651325404,
+      "decodeKBps": 4.0952994205550866
+    },
+    {
+      "codec": "V3-1-fast-WebGPU",
+      "case": "paragraph-x4",
+      "size": 1348,
+      "backend": "WebGPU",
+      "workers": false,
+      "fingerprint": "e0aee3b684df82e179159ad6f2379b8615782ed332e5eab0fcd0813376befaf5",
+      "bytes": 203,
+      "method": "fast",
+      "sha256": "c67a59295d8277844f9794ae45137a89dc6f875bb46dd48fbe1012f581348f3e",
+      "mixed": true,
+      "neuralBytes": 203,
+      "rawBytes": 217,
+      "tokens": 299,
+      "encodeMs": [
+        45.38000000268221,
+        43.21999999880791,
+        46.690000001341105
+      ],
+      "decodeMs": [
+        148.87999999895692,
+        149.69999999925494,
+        150.80499999970198
+      ],
+      "ratio": 6.640394088669951,
+      "bpb": 1.2047477744807122,
+      "encodeKBps": 29.704715732047724,
+      "decodeKBps": 9.00467601874889
+    },
+    {
+      "codec": "V3-1-fast-WebGPU",
+      "case": "csv",
+      "size": 311,
+      "backend": "WebGPU",
+      "workers": false,
+      "fingerprint": "e0aee3b684df82e179159ad6f2379b8615782ed332e5eab0fcd0813376befaf5",
+      "bytes": 106,
+      "method": "fast",
+      "sha256": "2b922af12545cb96114bd8ac0c66767d9c6f9ca3067a8bfe77bc57e639a9d8c5",
+      "mixed": false,
+      "neuralBytes": 106,
+      "rawBytes": 132,
+      "tokens": 153,
+      "encodeMs": [
+        23.13000000268221,
+        23.740000002086163,
+        24.554999999701977
+      ],
+      "decodeMs": [
+        117.58999999985099,
+        117.05499999970198,
+        116.98499999940395
+      ],
+      "ratio": 2.9339622641509435,
+      "bpb": 2.7266881028938905,
+      "encodeKBps": 13.100252736843755,
+      "decodeKBps": 2.6568707018136073
+    },
+    {
+      "codec": "V3-1-fast-WebGPU",
+      "case": "code",
+      "size": 337,
+      "backend": "WebGPU",
+      "workers": false,
+      "fingerprint": "e0aee3b684df82e179159ad6f2379b8615782ed332e5eab0fcd0813376befaf5",
+      "bytes": 87,
+      "method": "fast",
+      "sha256": "84cef08e261c5d93d5f71633533ddbc31ba47ad7f397bbdce40f431448381262",
+      "mixed": false,
+      "neuralBytes": 87,
+      "rawBytes": 207,
+      "tokens": 117,
+      "encodeMs": [
+        18.78500000014901,
+        18.375,
+        18.269999999552965
+      ],
+      "decodeMs": [
+        130.58000000193715,
+        131.58000000193715,
+        130.7199999988079
+      ],
+      "ratio": 3.8735632183908044,
+      "bpb": 2.065281899109792,
+      "encodeKBps": 18.34013605442177,
+      "decodeKBps": 2.578029375788504
+    },
+    {
+      "codec": "V3-1-fast-WebGPU",
+      "case": "json",
+      "size": 242,
+      "backend": "WebGPU",
+      "workers": false,
+      "fingerprint": "e0aee3b684df82e179159ad6f2379b8615782ed332e5eab0fcd0813376befaf5",
+      "bytes": 65,
+      "method": "fast",
+      "sha256": "658bc34da499e1b88056bd9ad6e4951bbb22fb1418b0b9a5e0a179995b1b929d",
+      "mixed": false,
+      "neuralBytes": 65,
+      "rawBytes": 135,
+      "tokens": 98,
+      "encodeMs": [
+        16.53500000014901,
+        21.429999999701977,
+        14.230000000447035
+      ],
+      "decodeMs": [
+        117.1550000011921,
+        116.5950000025332,
+        114.99500000104308
+      ],
+      "ratio": 3.723076923076923,
+      "bpb": 2.1487603305785123,
+      "encodeKBps": 14.63562140900025,
+      "decodeKBps": 2.075560701528729
+    },
+    {
+      "codec": "V3-1-fast-WebGPU",
+      "case": "multilingual",
+      "size": 285,
+      "backend": "WebGPU",
+      "workers": false,
+      "fingerprint": "e0aee3b684df82e179159ad6f2379b8615782ed332e5eab0fcd0813376befaf5",
+      "bytes": 102,
+      "method": "fast",
+      "sha256": "a7cd75ebfa26aa173b2db663f5fdb4a8f38354ffea506a9ef72e9f8566139564",
+      "mixed": false,
+      "neuralBytes": 102,
+      "rawBytes": 230,
+      "tokens": 103,
+      "encodeMs": [
+        15.684999998658895,
+        19.71000000089407,
+        15.114999998360872
+      ],
+      "decodeMs": [
+        176.14000000059605,
+        171.25499999895692,
+        168.7800000011921
+      ],
+      "ratio": 2.7941176470588234,
+      "bpb": 2.863157894736842,
+      "encodeKBps": 18.170226332442983,
+      "decodeKBps": 1.6641849873097772
+    },
+    {
+      "codec": "V3-1-fast-WebGPU",
+      "case": "repeated",
+      "size": 3840,
+      "backend": "WebGPU",
+      "workers": false,
+      "fingerprint": "e0aee3b684df82e179159ad6f2379b8615782ed332e5eab0fcd0813376befaf5",
+      "bytes": 65,
+      "method": "deflate",
+      "sha256": "78cb04c184888d5a6237815f606127d0668cc7bd53603bd81a9fadedc1e96849",
+      "mixed": true,
+      "neuralBytes": 168,
+      "rawBytes": 55,
+      "tokens": 1152,
+      "encodeMs": [
+        177.82499999925494,
+        181.535000000149,
+        179.13499999791384
+      ],
+      "decodeMs": [
+        0.3450000025331974,
+        0.33000000193715096,
+        0.3450000025331974
+      ],
+      "ratio": 59.07692307692308,
+      "bpb": 0.13541666666666666,
+      "encodeKBps": 21.43634688946727,
+      "decodeKBps": 11130.434700882353
+    },
+    {
+      "codec": "V3-1-fast-WebGPU",
+      "case": "folder",
+      "size": 1928,
+      "backend": "WebGPU",
+      "workers": false,
+      "fingerprint": "e0aee3b684df82e179159ad6f2379b8615782ed332e5eab0fcd0813376befaf5",
+      "bytes": 1177,
+      "method": "deflate",
+      "sha256": "b91a6f58590017450ec9735d0f6ff9418392f15ff50401951dc9fac752576e1f",
+      "mixed": true,
+      "neuralBytes": 1204,
+      "rawBytes": 1167,
+      "tokens": 5654,
+      "encodeMs": [
+        855.2100000008941,
+        848.1000000014901,
+        848.3250000029802
+      ],
+      "decodeMs": [
+        0.41499999910593033,
+        0.45499999821186066,
+        0.4450000002980232
+      ],
+      "ratio": 1.6380628717077315,
+      "bpb": 4.8838174273858925,
+      "encodeKBps": 2.2727138773385516,
+      "decodeKBps": 4332.584266761324
+    },
+    {
+      "codec": "V3-1-max-WebGPU",
+      "case": "short",
+      "size": 20,
+      "backend": "WebGPU",
+      "workers": false,
+      "fingerprint": "e79f669a554994c8e45e11add7cc85921b09e5586c05958fc88ffb82ec0028c8",
+      "bytes": 27,
+      "method": "max",
+      "sha256": "1150abf57a1b2b3e0dd8c763ae9951b710c39c6a77e4ab18c711c6af0066f2c2",
+      "mixed": false,
+      "neuralBytes": 27,
+      "rawBytes": 22,
+      "tokens": 6,
+      "encodeMs": [
+        10.804999999701977,
+        10.67000000178814,
+        10.885000001639128
+      ],
+      "decodeMs": [
+        44.80499999970198,
+        44.79500000178814,
+        44.84499999880791
+      ],
+      "ratio": 0.7407407407407407,
+      "bpb": 10.8,
+      "encodeKBps": 1.8509949098150522,
+      "decodeKBps": 0.44637875237435626
+    },
+    {
+      "codec": "V3-1-max-WebGPU",
+      "case": "prose",
+      "size": 3000,
+      "backend": "WebGPU",
+      "workers": false,
+      "fingerprint": "e79f669a554994c8e45e11add7cc85921b09e5586c05958fc88ffb82ec0028c8",
+      "bytes": 379,
+      "method": "max",
+      "sha256": "8c623ec9dfe809554a09ba72d39f83f19718a07983abf5eaa009a4259050952e",
+      "mixed": false,
+      "neuralBytes": 379,
+      "rawBytes": 1365,
+      "tokens": 701,
+      "encodeMs": [
+        431.30000000074506,
+        429.554999999702,
+        427.45499999821186
+      ],
+      "decodeMs": [
+        1357.519999999553,
+        1351.925000000745,
+        1354.515000000596
+      ],
+      "ratio": 7.915567282321899,
+      "bpb": 1.0106666666666666,
+      "encodeKBps": 6.983971784758835,
+      "decodeKBps": 2.2148148968440218
+    },
+    {
+      "codec": "V3-1-max-WebGPU",
+      "case": "night-train",
+      "size": 547,
+      "backend": "WebGPU",
+      "workers": false,
+      "fingerprint": "e79f669a554994c8e45e11add7cc85921b09e5586c05958fc88ffb82ec0028c8",
+      "bytes": 94,
+      "method": "max",
+      "sha256": "e5d51f5a3b889dcaadd00f18b2661584226d000e664a006197c06e3e36b32df1",
+      "mixed": false,
+      "neuralBytes": 94,
+      "rawBytes": 329,
+      "tokens": 128,
+      "encodeMs": [
+        77.92000000178814,
+        78.03999999910593,
+        78.75499999895692
+      ],
+      "decodeMs": [
+        967.0649999976158,
+        964.445000000298,
+        973.394999999553
+      ],
+      "ratio": 5.819148936170213,
+      "bpb": 1.3747714808043876,
+      "encodeKBps": 7.009226038009569,
+      "decodeKBps": 0.5656289908138011
+    },
+    {
+      "codec": "V3-1-max-WebGPU",
+      "case": "tide-pool",
+      "size": 318,
+      "backend": "WebGPU",
+      "workers": false,
+      "fingerprint": "e79f669a554994c8e45e11add7cc85921b09e5586c05958fc88ffb82ec0028c8",
+      "bytes": 69,
+      "method": "max",
+      "sha256": "a0b2993492353c835e3422c74a91b6dc90bbfbc8883187843194535534162de4",
+      "mixed": false,
+      "neuralBytes": 69,
+      "rawBytes": 195,
+      "tokens": 85,
+      "encodeMs": [
+        52.375,
+        53.730000000447035,
+        53.07500000298023
+      ],
+      "decodeMs": [
+        614.1750000007451,
+        617.4549999982119,
+        616.0099999979138
+      ],
+      "ratio": 4.608695652173913,
+      "bpb": 1.7358490566037736,
+      "encodeKBps": 5.991521431599508,
+      "decodeKBps": 0.516225385953275
+    },
+    {
+      "codec": "V3-1-max-WebGPU",
+      "case": "paragraph-x4",
+      "size": 1348,
+      "backend": "WebGPU",
+      "workers": false,
+      "fingerprint": "e79f669a554994c8e45e11add7cc85921b09e5586c05958fc88ffb82ec0028c8",
+      "bytes": 163,
+      "method": "max",
+      "sha256": "7193bece3d09c908710fad563d2bdde506e10f5ddd36e3bee125f39dadca23d3",
+      "mixed": true,
+      "neuralBytes": 163,
+      "rawBytes": 217,
+      "tokens": 299,
+      "encodeMs": [
+        188.82499999925494,
+        183.78999999910593,
+        184.339999999851
+      ],
+      "decodeMs": [
+        995.605000000447,
+        987.554999999702,
+        1001.3650000020862
+      ],
+      "ratio": 8.269938650306749,
+      "bpb": 0.9673590504451038,
+      "encodeKBps": 7.312574590436637,
+      "decodeKBps": 1.3539506129432806
+    },
+    {
+      "codec": "V3-1-max-WebGPU",
+      "case": "csv",
+      "size": 311,
+      "backend": "WebGPU",
+      "workers": false,
+      "fingerprint": "e79f669a554994c8e45e11add7cc85921b09e5586c05958fc88ffb82ec0028c8",
+      "bytes": 87,
+      "method": "max",
+      "sha256": "c6b0fca7b4283e6c9b3accb2debfbdcd4599852c6e82547688f5a9db69207d3a",
+      "mixed": false,
+      "neuralBytes": 87,
+      "rawBytes": 132,
+      "tokens": 205,
+      "encodeMs": [
+        126.3099999986589,
+        125.75,
+        125.16500000283122
+      ],
+      "decodeMs": [
+        807.6500000022352,
+        812.1100000031292,
+        806.3249999992549
+      ],
+      "ratio": 3.574712643678161,
+      "bpb": 2.237942122186495,
+      "encodeKBps": 2.4731610337972167,
+      "decodeKBps": 0.3850677892640863
+    },
+    {
+      "codec": "V3-1-max-WebGPU",
+      "case": "code",
+      "size": 337,
+      "backend": "WebGPU",
+      "workers": false,
+      "fingerprint": "e79f669a554994c8e45e11add7cc85921b09e5586c05958fc88ffb82ec0028c8",
+      "bytes": 50,
+      "method": "max",
+      "sha256": "f50d25ffefd4af34270c1fe2081f84e925d3b4adbe81d63ad89f8c8dc6292ac8",
+      "mixed": false,
+      "neuralBytes": 50,
+      "rawBytes": 207,
+      "tokens": 112,
+      "encodeMs": [
+        67.91999999806285,
+        67.45500000193715,
+        67.70000000298023
+      ],
+      "decodeMs": [
+        839.0400000028312,
+        840.785000000149,
+        856.2599999979138
+      ],
+      "ratio": 6.74,
+      "bpb": 1.1869436201780414,
+      "encodeKBps": 4.977843426664179,
+      "decodeKBps": 0.40081590418470864
+    },
+    {
+      "codec": "V3-1-max-WebGPU",
+      "case": "json",
+      "size": 242,
+      "backend": "WebGPU",
+      "workers": false,
+      "fingerprint": "e79f669a554994c8e45e11add7cc85921b09e5586c05958fc88ffb82ec0028c8",
+      "bytes": 51,
+      "method": "max",
+      "sha256": "f380b95f63c8fdb72ae6374e9d92744004548554734916146e586e741bdc3204",
+      "mixed": false,
+      "neuralBytes": 51,
+      "rawBytes": 135,
+      "tokens": 95,
+      "encodeMs": [
+        58.29499999806285,
+        57.95500000193715,
+        57.4700000025332
+      ],
+      "decodeMs": [
+        709.609999999404,
+        706.2399999983609,
+        707
+      ],
+      "ratio": 4.745098039215686,
+      "bpb": 1.6859504132231404,
+      "encodeKBps": 4.1756535241465125,
+      "decodeKBps": 0.3422913719943423
+    },
+    {
+      "codec": "V3-1-max-WebGPU",
+      "case": "multilingual",
+      "size": 285,
+      "backend": "WebGPU",
+      "workers": false,
+      "fingerprint": "e79f669a554994c8e45e11add7cc85921b09e5586c05958fc88ffb82ec0028c8",
+      "bytes": 96,
+      "method": "max",
+      "sha256": "5fc25a03866afd7db5296943e4e79d4c66362ac2cd0a38e670024369a756fb19",
+      "mixed": false,
+      "neuralBytes": 96,
+      "rawBytes": 230,
+      "tokens": 133,
+      "encodeMs": [
+        84.64499999955297,
+        86.64499999955297,
+        84.10000000149012
+      ],
+      "decodeMs": [
+        910.1550000011921,
+        892.1350000016391,
+        887.8700000010431
+      ],
+      "ratio": 2.96875,
+      "bpb": 2.694736842105263,
+      "encodeKBps": 3.367003367021149,
+      "decodeKBps": 0.31945837793548776
+    },
+    {
+      "codec": "V3-1-max-WebGPU",
+      "case": "repeated",
+      "size": 3840,
+      "backend": "WebGPU",
+      "workers": false,
+      "fingerprint": "e79f669a554994c8e45e11add7cc85921b09e5586c05958fc88ffb82ec0028c8",
+      "bytes": 65,
+      "method": "deflate",
+      "sha256": "78cb04c184888d5a6237815f606127d0668cc7bd53603bd81a9fadedc1e96849",
+      "mixed": true,
+      "neuralBytes": 138,
+      "rawBytes": 55,
+      "tokens": 1152,
+      "encodeMs": [
+        743.339999999851,
+        759.2100000008941,
+        767.7450000010431
+      ],
+      "decodeMs": [
+        0.375,
+        0.3150000013411045,
+        0.38999999687075615
+      ],
+      "ratio": 59.07692307692308,
+      "bpb": 0.13541666666666666,
+      "encodeKBps": 5.057889121580956,
+      "decodeKBps": 10240
+    },
+    {
+      "codec": "V3-1-max-WebGPU",
+      "case": "folder",
+      "size": 1928,
+      "backend": "WebGPU",
+      "workers": false,
+      "fingerprint": "e79f669a554994c8e45e11add7cc85921b09e5586c05958fc88ffb82ec0028c8",
+      "bytes": 1177,
+      "method": "deflate",
+      "sha256": "b91a6f58590017450ec9735d0f6ff9418392f15ff50401951dc9fac752576e1f",
+      "mixed": true,
+      "neuralBytes": 1657,
+      "rawBytes": 1167,
+      "tokens": 6023,
+      "encodeMs": [
+        3778.689999997616,
+        3682.4249999970198,
+        3759.275000002235
+      ],
+      "decodeMs": [
+        0.5300000011920929,
+        0.4450000002980232,
+        0.44999999925494194
+      ],
+      "ratio": 1.6380628717077315,
+      "bpb": 4.8838174273858925,
+      "encodeKBps": 0.5128648476099391,
+      "decodeKBps": 4284.444451538133
+    }
+  ],
+  "trial": 1
+}

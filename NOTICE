@@ -1,0 +1,16 @@
+Squish engine
+Copyright 2026 h4wk0
+
+This product is licensed under the Apache License, Version 2.0 (LICENSE).
+
+Third-party material:
+
+- benchmark/samples/wiki-2026.txt contains extracts of Wikipedia articles,
+  licensed CC BY-SA 4.0. Sources are listed in benchmark/samples/README.txt.
+- benchmark/samples/alice29.txt is "Alice's Adventures in Wonderland" by
+  Lewis Carroll from the Canterbury corpus (public domain).
+- The build downloads Brotli 1.2.1 (MIT, Copyright Google Inc.) and compiles
+  it to brotli.wasm. Its source is not included here.
+- The language models are not included. The build downloads Pythia-14M
+  (Apache-2.0), SmolLM2-135M (Apache-2.0) and Ettin-decoder-32M (MIT).
+  See MODELS.txt.

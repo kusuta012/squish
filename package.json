@@ -1,0 +1,25 @@
+{
+  "name": "squish",
+  "version": "0.0.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "models": "python -m reference.prepare && python -m reference.golden --output .models/packed && python scripts/build-wasm.py",
+    "models:v4": "python scripts/build-wasm.py --v4 .models/v4/wasm",
+    "test": "node --test tests/*.test.mjs",
+    "test:reference": "sh scripts/reference-ci.sh",
+    "test:gpu": "node scripts/v4-gpu.mjs",
+    "example": "node example/roundtrip.mjs",
+    "example:web": "vite example --port 5173"
+  },
+  "devDependencies": {
+    "playwright-core": "1.65.2",
+    "typescript": "7.0.2",
+    "vite": "8.4.1"
+  }
+}

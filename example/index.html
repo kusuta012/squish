@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Squish engine example</title>
+<style>
+  body{font:16px/1.5 system-ui,sans-serif;max-width:40rem;margin:2rem auto;padding:0 1rem}
+  textarea{width:100%;height:10rem;font:inherit}
+  output{display:block;white-space:pre-wrap;margin-top:1rem}
+</style>
+<h1>Squish engine example</h1>
+<p>Compresses the text below, decompresses the file and checks that every byte matches.
+Add <code>?backend=wasm</code> to the address to skip WebGPU.</p>
+<textarea id="text">The tide came in slowly over the flat sand, and the gulls waited on the old pier for the boats to return.</textarea>
+<p>
+  <label>Mode <select id="mode"><option>fast</option><option>balanced</option><option>max</option></select></label>
+  <label><input type="checkbox" id="v4"> Also try a version 5 file (WebGPU only)</label>
+  <button id="run">Compress and restore</button>
+</p>
+<output id="out"></output>
+<script type="module" src="./main.ts"></script>

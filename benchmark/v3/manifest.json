@@ -1,0 +1,110 @@
+[
+  {
+    "name": "short",
+    "size": 20,
+    "streamBytes": 20,
+    "sha256": "8c607e2f9d0fb791fdb2d2093784ffa18722a63a34773a783c73792f3d09830c",
+    "files": []
+  },
+  {
+    "name": "prose",
+    "size": 3000,
+    "streamBytes": 3000,
+    "sha256": "438d2d33f62ec920b2b4c04ab9541c0a392e7fd9275101994201114b0a45486a",
+    "files": []
+  },
+  {
+    "name": "night-train",
+    "size": 547,
+    "streamBytes": 547,
+    "sha256": "89472b533addcb2134249a9357c8c35d280538d10f34691628dca1ee6fc9522f",
+    "files": []
+  },
+  {
+    "name": "tide-pool",
+    "size": 318,
+    "streamBytes": 318,
+    "sha256": "5e857ebe43a24d1f7b1946c0530811b4e1559ed28eebfd0db29961d80a5566f0",
+    "files": []
+  },
+  {
+    "name": "paragraph-x4",
+    "size": 1348,
+    "streamBytes": 1348,
+    "sha256": "7f99c5276d84f1959993724e5156d9714d3a1a1ad1b7685952bf3d05d51ab719",
+    "files": []
+  },
+  {
+    "name": "csv",
+    "size": 311,
+    "streamBytes": 311,
+    "sha256": "c8dd1ad638b1648dc9058519001bad728dd972e638a7ab5293a54333ec19dc83",
+    "files": []
+  },
+  {
+    "name": "code",
+    "size": 337,
+    "streamBytes": 337,
+    "sha256": "3d71e501ed8572e5587c5c63ddaa1ac6bc4eae2d8fb977c5898b74257cedff9f",
+    "files": []
+  },
+  {
+    "name": "json",
+    "size": 242,
+    "streamBytes": 242,
+    "sha256": "db8027500f80c893082d6fc4e8037aab811086856e977d85100940480a70ddee",
+    "files": []
+  },
+  {
+    "name": "multilingual",
+    "size": 285,
+    "streamBytes": 285,
+    "sha256": "3de76f525ecf54cd40ef247a6eb19a1302e4b3a30d650020901c391f8c0ebc9b",
+    "files": []
+  },
+  {
+    "name": "repeated",
+    "size": 3840,
+    "streamBytes": 3840,
+    "sha256": "8f39f52b31af1e5d76fd14d856d0b15d53f8d5afdc620eb53ff5064a4e1ab6d8",
+    "files": []
+  },
+  {
+    "name": "folder",
+    "size": 1928,
+    "streamBytes": 7168,
+    "sha256": "60ea0af3d5483e6d3906a5aaadbb459f8aba72a2d5bde8554ceacb7d44d74df5",
+    "files": [
+      {
+        "path": "README.md",
+        "size": 433,
+        "sha256": "30856793cebc857054db5212f9f9ab0960126d69f0d94cabd90cc0cacd601001"
+      },
+      {
+        "path": "harbour.txt",
+        "size": 285,
+        "sha256": "3de76f525ecf54cd40ef247a6eb19a1302e4b3a30d650020901c391f8c0ebc9b"
+      },
+      {
+        "path": "observations/east.csv",
+        "size": 311,
+        "sha256": "c8dd1ad638b1648dc9058519001bad728dd972e638a7ab5293a54333ec19dc83"
+      },
+      {
+        "path": "observations/west.csv",
+        "size": 320,
+        "sha256": "bd73b5d1bd2b0a45bde171d622ab6bb260e9ccc54fe98b061025e64bfc11970d"
+      },
+      {
+        "path": "src/tides.js",
+        "size": 337,
+        "sha256": "3d71e501ed8572e5587c5c63ddaa1ac6bc4eae2d8fb977c5898b74257cedff9f"
+      },
+      {
+        "path": "src/tides.json",
+        "size": 242,
+        "sha256": "db8027500f80c893082d6fc4e8037aab811086856e977d85100940480a70ddee"
+      }
+    ]
+  }
+]

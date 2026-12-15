@@ -1,0 +1,9 @@
+{
+  "orders": [
+    {"id": 1041, "customer": "Hollis Bakery", "items": [{"sku": "FL-25", "qty": 4}, {"sku": "SG-10", "qty": 2}], "status": "shipped"},
+    {"id": 1042, "customer": "Marsh Lane Cafe", "items": [{"sku": "CF-01", "qty": 12}], "status": "pending"},
+    {"id": 1043, "customer": "Hollis Bakery", "items": [{"sku": "YT-03", "qty": 1}, {"sku": "FL-25", "qty": 6}], "status": "pending"},
+    {"id": 1044, "customer": "Northgate School", "items": [{"sku": "MK-50", "qty": 30}], "status": "cancelled"}
+  ],
+  "updated": "2026-03-14T09:30:00Z"
+}

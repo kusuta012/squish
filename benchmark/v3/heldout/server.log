@@ -1,0 +1,8 @@
+2026-05-02 08:14:03 INFO  starting worker pool size=4
+2026-05-02 08:14:03 INFO  listening on port 8080
+2026-05-02 08:15:47 INFO  GET /api/stations 200 12ms
+2026-05-02 08:15:49 INFO  GET /api/stations/ridge/readings?days=7 200 48ms
+2026-05-02 08:16:02 WARN  slow query readings_by_station took 912ms
+2026-05-02 08:16:30 ERROR upstream timeout fetching forecast for valley (attempt 1 of 3)
+2026-05-02 08:16:33 INFO  retry succeeded for valley forecast
+2026-05-02 08:17:10 INFO  POST /api/readings 201 7ms

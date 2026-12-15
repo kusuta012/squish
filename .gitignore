@@ -1,0 +1,13 @@
+node_modules/
+dist/
+.DS_Store
+*.log
+.venv/
+__pycache__/
+*.py[cod]
+.models/
+/public/models/
+/public/brotli.wasm
+/example/models
+/example/brotli.wasm
+!benchmark/v3/heldout/server.log

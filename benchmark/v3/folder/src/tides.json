@@ -1,0 +1,8 @@
+{
+  "stations": [
+    {"location": "east", "path": "observations/east.csv", "units": "cm"},
+    {"location": "west", "path": "observations/west.csv", "units": "cm"}
+  ],
+  "observers": ["Uma", "Rei", "Mina"],
+  "shifts": ["06:00", "18:00"]
+}

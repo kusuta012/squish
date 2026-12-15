@@ -1,0 +1,40 @@
+Squish model acknowledgements
+
+SmolLM2-135M by Hugging Face, Apache License 2.0
+https://huggingface.co/HuggingFaceTB/SmolLM2-135M/tree/93efa2f097d58c2a74874c7e644dbc9b0cee75a2
+
+Pythia-14M by EleutherAI, Apache License 2.0
+https://huggingface.co/EleutherAI/pythia-14m/tree/cf967c0a9a04383db6f7b1108d86b2962634b4ac
+
+Ettin-decoder-32M by Johns Hopkins University CLSP, MIT License (below)
+https://huggingface.co/jhu-clsp/ettin-decoder-32m/tree/a6ba5b89e2d8a5b71c819ac6c47ba81423019d3e
+
+Squish converted the original checkpoints to channel-wise int8 and fixed-point
+parameters, appended integer lookup tables and retained the source tokenizer
+files. Runtime tokenization preserves Unicode bytes, including a reversible
+escape for bytes missing from the Max alphabet. See Apache-2.0.txt.
+For Balanced, Squish swapped token IDs 0 and 50281 ([CLS]) in the embedding,
+output bias and tokenizer so that every chunk starts at token 0, and dropped
+whitespace-only vocabulary entries the byte-level tokenizer never produces.
+
+MIT License
+
+Copyright (c) 2025 Johns Hopkins University Center for Language and Speech Processing
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

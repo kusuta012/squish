@@ -1,0 +1,14 @@
+{
+  "fast": {
+    "rope": "0efdd4732f36ea2fac33e29bcfa3c3f01f27681f9e3a1854dac99e690c633f07",
+    "check": "6c14dcb58f2cfebb"
+  },
+  "balanced": {
+    "rope": "aa45f167763ed3f7baaf0aa9364c1d75a3d4a1c0aeb804b8d1f8e659b9cb3053",
+    "check": "47479ba641c81541"
+  },
+  "max": {
+    "rope": "22950c1ec15ee1fd8bab2d1c6fb9b9f0b9752687483ef936453207f881f90987",
+    "check": "ef48f6c914725436"
+  }
+}
