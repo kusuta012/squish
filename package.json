@@ -14,6 +14,7 @@
     "test": "node --test tests/*.test.mjs",
     "test:reference": "sh scripts/reference-ci.sh",
     "test:gpu": "node scripts/v4-gpu.mjs",
+    "test:gpu:v5": "node scripts/v5-gpu.mjs",
     "example": "node example/roundtrip.mjs",
     "example:web": "vite example --port 5173"
   },

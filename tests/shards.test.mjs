@@ -17,6 +17,7 @@ test('resume verified shards, cap concurrency and replace corrupt cache entries'
   const calls=[]
   let active=0,peak=0,broken=true
   const read=cachedReader(base,{'model.bin':await sha256(data)},async()=>cache,async url=>{
+    if(url.pathname.endsWith('gzip.json'))return new Response('missing',{status:404})
     if(url.pathname.endsWith('parts.json'))return Response.json(manifest)
     const index=Number(url.pathname.slice(-3))
     calls.push(index)

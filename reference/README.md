@@ -171,3 +171,12 @@ produce the same matches on every input; `tests/longrange.test.mjs`
 checks this against the reference on the benchmark, corpus and folder
 archive. The WASM test and the WebGPU check both write and read the
 golden files.
+
+## V5
+
+[v5.py](v5.py) computes version 6 payloads from
+[the specification](../benchmark/v5/spec.md) without any of the engines'
+shortcuts. [header5.py](header5.py) writes the tables and the C header of the
+V5 engine, and [nets5](nets5) holds the trained network of each mode.
+`python -m unittest tests.reference.test_v5` checks the reference against the
+pinned self-tests and the native engine.

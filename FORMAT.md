@@ -14,6 +14,9 @@ parsing the .sq file. Checksums and all variable fields stay intact.
 | 3 | 53 51 03 |
 | 4 | 53 51 04 |
 | 5 | 53 51 05 |
+| f | 53 51 62 |
+| n | 53 51 64 |
+| m | 53 51 63 |
 
 Older links start with #U and encode the entire .sq file in Base64url.
 QR codes encode the ASCII URL as a Byte segment at error correction level
@@ -110,8 +113,7 @@ normative. [reference/longrange.py](reference/longrange.py) and
 
 ## Version 5 V4 files
 
-Version 5 files use the V4 model configuration frozen in
-[benchmark/v4/proposal.md](benchmark/v4/proposal.md): a 1,024-position window with rolling
+Version 5 files use the frozen V4 model configuration: a 1,024-position window with rolling
 RoPE and four sinks, int8 KV on Balanced and Max, bounded order 1–5
 n-gram tables, a sparse mixer and an adaptive bias, all shared in lockstep
 across the streams of one file. The configuration is implied by the
@@ -139,14 +141,44 @@ step is skipped. Matches (version 4) are not available in version 5.
 [tests/reference/golden/v4](tests/reference/golden/v4/README.md) pins
 the model traces and the payloads.
 
-Version 5 currently opens only on WebGPU, after a V4 self-test pinned in
-[golden/v4.json](golden/v4.json). Balanced and Max build the version 3
-(or 4) file and the version 5 file and keep the smaller. Ties keep the
-older version, which more receivers can open, and the plain methods below
-still win when they are smaller. Fast, the sharing default, writes
-version 5 only when the sender asks for it, because version 3 opens
-everywhere, including on WASM. A receiver without V4 is told whether
-WebGPU is missing or failed the self-test.
+Version 5 opens only on WebGPU, after a V4 self-test pinned in
+[golden/v4.json](golden/v4.json). A receiver without V4 is told whether
+WebGPU is missing or failed the self-test. Squish no longer writes
+version 5. Version 6 replaced it.
+
+## Version 6 V5 files
+
+Version 6 files use the V5 model configuration defined in
+[benchmark/v5/spec.md](benchmark/v5/spec.md). The version and the model
+imply it, and any change to it needs a new version.
+
+| Field | Encoding |
+| --- | --- |
+| Magic | `53 51` |
+| Version and model | One byte, `0x60` plus the registry index. `0x67` means index 7 plus a varint that follows. `0x68` to `0x6f` are reserved. |
+| Checksum | IEEE CRC-32 of the original UTF-8, little-endian |
+| Tokens | Unsigned varint total T, 1 to 2^28 |
+| Payload | One arithmetic stream to the end of the file, at least 1 byte |
+
+The token sequence is the tokenization of the whole text, split into
+S = clamp(⌊(√T − 16)/d⌋, 1, cap) contiguous lanes, with d = 5, 8 and 10
+and cap = 32, 16 and 16 for Fast, Balanced and Max. Lane s holds
+tokens ⌊sT/S⌋ to ⌊(s+1)T/S⌋ − 1 and starts after `[0, ...prefix]` from
+its registry entry. In every step each lane with tokens left codes one,
+in lane order, all into the same stream. The stream ends as in version 3.
+Decoders encode the tokens again and reject a file whose payload differs,
+so each text has exactly one valid file per model. A file with more than
+2,048 · (payload bytes + 64) tokens is invalid too: no token costs less
+than 1/1,900 byte, and a small file must not claim hours of decoding.
+
+Fast, Balanced and Max links use the tags f, n and m, which drop the
+three leading bytes. A short text therefore spends five bytes on its
+header.
+
+Version 6 opens on WebGPU, or on the CPU where WebGPU is missing or fails
+the self-test pinned in [golden/v5.json](golden/v5.json). The encoder writes it only
+when it is strictly smaller than the version 3 or 4 file and the plain
+methods below. Ties keep the older version, which more receivers can open.
 
 ## Version 2
 

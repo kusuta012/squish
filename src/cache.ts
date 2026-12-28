@@ -38,21 +38,27 @@ export function cachedReader(base:URL,digests:Record<string,string>,
 }
 
 // Hosts with a per-file limit serve large weights as model.bin.000, .001…
-// listed in parts.json. Without that manifest (development server, older
-// deployments) the loader fetches model.bin whole.
+// listed in parts.json. gzip.json lists the same spans gzipped, for browsers
+// that can undo it. Without a manifest (development server, older
+// deployments) the loader goes on to the next, then fetches model.bin whole.
 async function partSizes(base:URL,fetcher:typeof fetch) {
-  const response=await fetcher(new URL('parts.json',base))
+  const packed=typeof DecompressionStream==='function'?await manifest(base,'gzip.json',fetcher):null
+  return packed??manifest(base,'parts.json',fetcher)
+}
+async function manifest(base:URL,file:string,fetcher:typeof fetch) {
+  const response=await fetcher(new URL(file,base))
   // A missing file may come back as 404 or as an HTML fallback page.
   if(response.status===404||response.ok&&!response.headers.get('Content-Type')?.includes('json'))return null
-  if(!response.ok)throw Error('Could not load parts.json ('+response.status+')')
-  const {parts:sizes,sha256:hashes,size}=await response.json() as {parts:number[],sha256?:string[],size?:number}
+  if(!response.ok)throw Error('Could not load '+file+' ('+response.status+')')
+  const {parts:sizes,sha256:hashes,size,gzip}=await response.json() as {parts:number[],sha256?:string[],size?:number,gzip?:number[]}
+  const counts=(list:unknown,max:number)=>Array.isArray(list)&&list.every(n=>Number.isSafeInteger(n)&&n>0&&n<=max)
   // Older deployments used 20 MiB shards and only the whole-model hash.
-  if(!Array.isArray(sizes)||sizes.length>128||
-    !sizes.every(n=>Number.isSafeInteger(n)&&n>0&&n<=(hashes?20_000_000:20*1024*1024))||
+  if(!counts(sizes,hashes?20_000_000:20*1024*1024)||sizes.length>128||
     hashes!==undefined&&(!Array.isArray(hashes)||hashes.length!==sizes.length||
       hashes.some(hash=>typeof hash!=='string'||!/^[a-f0-9]{64}$/.test(hash)))||
-    sizes.length&&size!==sizes.reduce((a,b)=>a+b,0))throw Error('Invalid parts.json')
-  return sizes.length?{sizes,hashes}:null
+    file==='gzip.json'&&(!hashes||!counts(gzip,25*1024*1024)||gzip!.length!==sizes.length)||
+    sizes.length&&size!==sizes.reduce((a,b)=>a+b,0))throw Error('Invalid '+file)
+  return sizes.length?{sizes,hashes,gzip:file==='gzip.json'?gzip:undefined}:null
 }
 const interrupted=()=>Error('The model download was interrupted. Retry on a stable connection.')
 
@@ -93,11 +99,12 @@ const partURL=(url:URL,i:number)=>new URL(url.href+'.'+String(i).padStart(3,'0')
 
 // Workers fill disjoint spans of one weight image. Cache a span only after
 // its own digest passes. Always check the registry hash of the final image.
-async function readParts(url:URL,{sizes,hashes}:{sizes:number[],hashes?:string[]},
+async function readParts(url:URL,{sizes,hashes,gzip}:{sizes:number[],hashes?:string[],gzip?:number[]},
                          fetcher:typeof fetch,progress?:(status:string)=>void,cache?:Cache) {
   const total=sizes.reduce((a,b)=>a+b,0)
   if(total>160_000_000)throw Error('Invalid parts.json')
   const data=new Uint8Array(total)
+  const wire=gzip??sizes,length=wire.reduce((a,b)=>a+b,0)
   const received=sizes.map(()=>0)
   let shown='',cursor=0,offset=0
   async function part(i:number,start:number,size:number){
@@ -105,22 +112,24 @@ async function readParts(url:URL,{sizes,hashes}:{sizes:number[],hashes?:string[]
     const span=data.subarray(start,start+size)
     function report(n:number){
       received[i]=n
-      const text=percent(received.reduce((a,b)=>a+b,0),total)
+      const text=percent(received.reduce((a,b)=>a+b,0),length)
       if(text!==shown)progress?.(shown=text)
     }
     if(cache&&digest)try{
       const hit=await cache.match(key)
       if(hit){
         if(await stream(hit,data,start,size,()=>{})===size&&await sha256(span)===digest){
-          report(size)
+          report(wire[i]!)
           return
         }
         await cache.delete(key)
       }
     }catch{ /* A cache failure is a miss. */ }
-    const response=await fetcher(key)
-    if(!response.ok)throw Error('Could not load '+key.pathname.split('/').at(-1)+' ('+response.status+')')
-    if(await stream(response,data,start,size,report)!==size)throw interrupted()
+    const source=gzip?partURL(new URL(url.href+'.gz'),i):key
+    const response=await fetcher(source)
+    if(!response.ok)throw Error('Could not load '+source.pathname.split('/').at(-1)+' ('+response.status+')')
+    if(gzip)await gunzip(response,gzip[i]!,data,start,size,report)
+    else if(await stream(response,data,start,size,report)!==size)throw interrupted()
     if(digest){
       if(await sha256(span)!==digest)throw Error('Model shard checksum mismatch')
       try{await cache?.put(key,new Response(span))}catch{ /* Resume is optional. */ }
@@ -141,6 +150,26 @@ async function readParts(url:URL,{sizes,hashes}:{sizes:number[],hashes?:string[]
 }
 const percent=(offset:number,length:number)=>
   'Downloading weights once · '+Math.floor(100*offset/length)+'% of '+(length/1e6).toFixed(1)+' MB'
+
+async function gunzip(response:Response,wire:number,data:Uint8Array,start:number,size:number,onBytes:(n:number)=>void) {
+  const reader=response.body!.getReader()
+  let received=0,cut=false
+  const body=new ReadableStream<Uint8Array<ArrayBuffer>>({
+    async pull(controller){
+      try{
+        const {value,done}=await reader.read()
+        if(done){cut=received<wire;controller.close()}
+        else{onBytes(received+=value.byteLength);controller.enqueue(value)}
+      }catch(e){cut=true;controller.error(e)}
+    },
+    cancel:reason=>reader.cancel(reason),
+  })
+  try{
+    const plain=new Response(body.pipeThrough(new DecompressionStream('gzip')))
+    if(await stream(plain,data,start,size,()=>{})===size&&received===wire)return
+  }catch{ }
+  throw cut?interrupted():Error('Model shard checksum mismatch')
+}
 
 // Copy a body into data[start, start+size). Returns the byte count, which
 // exceeds size when the body is too long.

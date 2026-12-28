@@ -15,13 +15,13 @@ async function run() {
   const text=$<HTMLTextAreaElement>('text').value
   const rt=await startRuntime(mode,show,new URL('./',location.href).href)
   try {
-    if ($<HTMLInputElement>('v4').checked) await rt.loadV4()
+    if ($<HTMLInputElement>('v5').checked) await rt.loadV5()
     const {file}=await choose(rt,text,()=>{})
     const packet=unpack(file)
     const restored=packet.mode===null?await restorePlain(packet):await restore(rt,packet,()=>{})
     const ok=restored===text
-    const kind=packet.mode===null?packet.method:'version '+file[2]
-    const result={ok,mode,backend:rt.check.backend,input:new TextEncoder().encode(text).length,output:file.length,kind}
+    const kind=packet.mode===null?packet.method:'version '+(packet.v5?6:file[2])
+    const result={ok,mode,backend:packet.mode!==null&&packet.v5?rt.v5Info!.backend:rt.check.backend,input:new TextEncoder().encode(text).length,output:file.length,kind}
     document.body.dataset.result=JSON.stringify(result)
     show(`${ok?'Restored exactly':'MISMATCH'}: ${result.input} bytes -> ${result.output} bytes (${kind}) with ${mode} on ${result.backend}.`)
   } finally {

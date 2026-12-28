@@ -1,0 +1,29 @@
+{
+ "source": "alice29.txt",
+ "cases": [
+  {
+   "tokens": 1100,
+   "lanes": 1,
+   "bytes": 638,
+   "sha256": "78ba50eb19a07f53"
+  },
+  {
+   "tokens": 3000,
+   "lanes": 11,
+   "bytes": 1766,
+   "sha256": "b155ecc809e37bd9"
+  },
+  {
+   "tokens": 5000,
+   "lanes": 2,
+   "bytes": 2667,
+   "sha256": "f6d3b0cb71869169"
+  },
+  {
+   "tokens": 18000,
+   "lanes": 16,
+   "bytes": 9472,
+   "sha256": "2ca71936cf6dd63a"
+  }
+ ]
+}

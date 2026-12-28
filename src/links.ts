@@ -5,7 +5,8 @@ import {fragment,unfragment} from './container.ts'
 // Keep the checksum, model flags and payload verbatim.
 const headers:Record<string,number[]>={
   s:[83,81,2,0], d:[83,81,2,1], b:[83,81,2,4],
-  '3':[83,81,3], '4':[83,81,4], '5':[83,81,5]
+  '3':[83,81,3], '4':[83,81,4], '5':[83,81,5],
+  f:[83,81,0x62], n:[83,81,0x64], m:[83,81,0x63],
 }
 export function textHash(file:Uint8Array){
   for(const [tag,header] of Object.entries(headers)){

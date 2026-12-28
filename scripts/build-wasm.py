@@ -13,6 +13,28 @@ if lld.exists():
     os.environ['PATH'] = f"{lld}:{os.environ['PATH']}"
 
 import sys
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+from reference import header5
+common_flags = ['--target=wasm32','-O3','-std=c11','-ffreestanding','-fno-builtin','-nostdlib','-Wall','-Wextra','-Werror',
+                '-Wl,--no-entry','-Wl,--export-memory','-Wl,--export=__heap_base','-Wl,-z,stack-size=262144']
+shared_flags = ['-DSHARED','-matomics','-mbulk-memory','-Wl,--shared-memory','-Wl,--import-memory',
+                '-Wl,--export=__stack_pointer']
+
+def build5(mode):
+    dest, meta = header5.manifest(mode)
+    with tempfile.TemporaryDirectory() as tmp:
+        Path(tmp,'model.h').write_text(header5.header(mode,meta))
+        args = [cc,*common_flags,'-msimd128','-I',tmp,'wasm/engine5.c']
+        subprocess.run([*args,'-o',str(dest/'v5.wasm')],check=True)
+        subprocess.run([*args,*shared_flags,'-Wl,--initial-memory=67108864','-Wl,--max-memory=1073741824',
+                        '-Wl,-z,stack-size=1572864','-Wl,--stack-first',
+                        '-o',str(dest/'v5-workers.wasm')],check=True)
+    header5.tables(mode).tofile(dest/'v5.bin')
+
+if '--v5' in sys.argv:
+    for mode in ('max','fast','balanced'):
+        build5(mode)
+    sys.exit()
 # --v4 OUT builds only the V4 engines (scalar and SIMD) and their 2,048-row RoPE
 # tables into OUT/<mode>/, reading the packed models already in public/models.
 v4 = Path(sys.argv[sys.argv.index('--v4')+1]) if '--v4' in sys.argv else None
@@ -75,12 +97,8 @@ for mode in ('max','fast','balanced'):
 static const unsigned common[] = {offsets(common)};
 static const unsigned blocks[LAYERS][{len(block)}] = {{{','.join(blocks)}}};
 """)
-        args = [cc,'--target=wasm32','-O3','-std=c11','-ffreestanding','-fno-builtin',
-                        '-nostdlib','-Wall','-Wextra','-Werror','-I',tmp,'-Wl,--no-entry',
-                        '-Wl,--export-memory','-Wl,--export=__heap_base','-Wl,-z,stack-size=262144',
-                        'wasm/engine.c']
-        shared = ['-DSHARED','-matomics','-mbulk-memory','-Wl,--shared-memory',
-                  '-Wl,--import-memory','-Wl,--max-memory=536870912','-Wl,--export=__stack_pointer']
+        args = [cc,*common_flags,'-I',tmp,'wasm/engine.c']
+        shared = [*shared_flags,'-Wl,--max-memory=536870912']
         variants = [('engine',[]),('simd',['-msimd128'])]+([] if v4 else [('workers',['-msimd128',*shared])])
         for name,flags in variants:
             subprocess.run([*args,*flags,'-o',str(dest/(name+'.wasm'))],check=True)
@@ -98,6 +116,7 @@ static const unsigned blocks[LAYERS][{len(block)}] = {{{','.join(blocks)}}};
             with tempfile.TemporaryDirectory() as tmp4:
                 Path(tmp4,'model.h').write_text(header)
                 subprocess.run([*(tmp4 if a==tmp else a for a in args),'-msimd128','-o',str(dest/'v4.wasm')],check=True)
+            build5(mode)
 if v4:
     sys.exit()
 

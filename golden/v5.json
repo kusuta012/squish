@@ -1,0 +1,17 @@
+{
+  "fast": {
+    "tables": "60b94779e1ec7542a670d5fedf94d5be8533a45f3756b918206cf8c415083aec",
+    "short": "7a38e2c61b27f715",
+    "long": "39ab53ce44cbb0f9"
+  },
+  "balanced": {
+    "tables": "3d632c367c53940c1c8d091b1e3ff83efdefb46f2d3ed239778531450af4c79e",
+    "short": "45bedc8fa6b416af",
+    "long": "662bb6fffa9ff425"
+  },
+  "max": {
+    "tables": "582dd6da521108e7a6ca288a204c1adc571a0e2d1bdc0ae0ffb83f52b52e9bb1",
+    "short": "c361cd89b6e62645",
+    "long": "1a43e09b98b88d5e"
+  }
+}

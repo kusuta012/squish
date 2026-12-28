@@ -2,12 +2,13 @@ import fast from '../golden/fast.json' with {type:'json'}
 import max from '../golden/max.json' with {type:'json'}
 import balanced from '../golden/balanced.json' with {type:'json'}
 import { bytes, compressBelow, compressedBytes, context, crc32, CHUNKS, type Options, type Packet, type Progress } from './codec.ts'
-import { compress4 } from './codec4.ts'
+import { compress5 } from './codec5.ts'
+import { split5, TOKENS5 } from './streams5.ts'
 import type { Runtime } from './runtime.ts'
 import { entry } from './registry.ts'
 import { brotliCompress, brotliDecompress } from './brotli.ts'
 import { MIN, LIMIT, type Match } from './longrange.ts'
-import { V4CapacityError } from './gpu/planner.ts'
+import { Capacity5Error } from './gpu5/capacity.ts'
 import { split4 } from './gpu/streams4.ts'
 const models={fast,balanced,max}
 const invalid=()=>new Error('Invalid or truncated Squish data.')
@@ -109,8 +110,28 @@ function pack5({mode,counts,crc,payloads,registry,matches}:Packet){
   return result
 }
 
+const VERSION6=0x60
+const tooMany=(total:number,payload:Uint8Array)=>total>TOKENS5||total>2048*(payload.length+64)
+function pack6({mode,counts,crc,payloads,registry,matches}:Packet){
+  if(registry===undefined||entry(registry).mode!==mode||matches?.length)throw invalid()
+  const total=counts.reduce((a,b)=>a+b,0)
+  const payload=payloads[0]
+  if(!Number.isSafeInteger(total)||total<1||payloads.length!==1||!payload?.length||tooMany(total,payload))throw invalid()
+  const expected=split5(mode,total)
+  if(counts.length!==expected.length||counts.some((n,i)=>n!==expected[i]))throw invalid()
+  const out=[...prefix.slice(0,2),VERSION6|Math.min(registry,7)]
+  if(registry>=7)integer(out,registry-7)
+  checksum(out,crc)
+  integer(out,total)
+  const result=new Uint8Array(out.length+payload.length)
+  result.set(out)
+  result.set(payload,out.length)
+  return result
+}
+
 // v2 uses the end of the file as the end of the chunk list.
 export function pack(packet:Packet){
+  if(packet.v5)return pack6(packet)
   if(packet.v4)return pack5(packet)
   if(packet.registry!==undefined)return pack3(packet)
   const {mode,length,counts,crc,payloads,mixed}=packet
@@ -185,32 +206,32 @@ export async function choose(rt:Runtime,text:string,show:Progress,onCounts?:Para
   // Same rule as smallest: the model file must be strictly smaller.
   const candidate=model&&(model.registry===undefined||model.counts.length)?pack(model):undefined
   let file=candidate&&candidate.length<plain.length?candidate:plain
-  // A complete version 5 file replaces the winner only when strictly
-  // smaller, so ties keep version 3 (or the plain file). Its marks are
-  // held back until it wins.
-  if(rt.v4&&options.v5!==false&&options.format!==2){
-    const v4=await smallerV4(rt,text,file)
-    if(v4){
-      // Links default to version 3; the smaller file is the download.
-      if(options.v5Link===false)return {file,skipped:!model,v5:v4.packed}
+  // A complete V5 file replaces the winner only when strictly smaller,
+  // so ties keep version 3 (or the plain file). Its marks are held back until
+  // it wins.
+  if(rt.v5&&options.v5!==false&&options.format!==2){
+    const v5=await smallerV5(rt,text,file)
+    if(v5){
+      // The link stays version 3; the smaller file is the download.
+      if(options.v5Link===false)return {file,skipped:!model,v5:v5.packed}
       options.restart?.()
-      onCounts?.(v4.packet.counts,context(v4.packet))
-      show(v4.marks,v4.packet.payloads.reduce((n,p)=>n+p.length,0))
-      return {file:v4.packed,skipped:false,v5:undefined}
+      onCounts?.(v5.packet.counts,context(v5.packet))
+      show(v5.marks,v5.packet.payloads.reduce((n,p)=>n+p.length,0))
+      return {file:v5.packed,skipped:false,v5:undefined}
     }
   }
   return {file,skipped:!model,v5:undefined}
 }
 
-// The version 5 file of text when strictly smaller than file; none when this
-// device lacks the GPU buffer for it. Needs rt.loadV4() first.
-export async function smallerV4(rt:Runtime,text:string,file:Uint8Array){
-  const v4=await compress4(rt,text).catch(error=>{
-    if(!(error instanceof V4CapacityError))throw error
+// The V5 file of text when strictly smaller than file; none when this device
+// lacks the memory for it. Needs rt.loadV5() first.
+export async function smallerV5(rt:Pick<Runtime,'mode'|'tokenizer'|'v5'>,text:string,file:Uint8Array){
+  const v5=await compress5(rt,text).catch(error=>{
+    if(!(error instanceof Capacity5Error))throw error
     return null
   })
-  const packed=v4?pack(v4.packet):undefined
-  return v4&&packed&&packed.length<file.length?{...v4,packed}:undefined
+  const packed=v5?pack(v5.packet):undefined
+  return v5&&packed&&packed.length<file.length?{...v5,packed}:undefined
 }
 
 async function plainFile(input:Uint8Array<ArrayBuffer>,crc:number,gzip?:Uint8Array){
@@ -251,6 +272,17 @@ export function unpack(data:Uint8Array<ArrayBuffer>):Container {
   }
   if(byte()!==83||byte()!==81)throw Error('This is not a Squish file.')
   const version=byte()
+  if((version&~7)===VERSION6){
+    let registry=version&7
+    if(registry===7)registry+=readInt()
+    const {mode,modelId}=entry(registry)
+    if(modelId!==models[mode].modelId)
+      throw Error('This text uses a different model version. Open it with the matching version of Squish.')
+    const crc=readCRC()
+    const total=readInt(), payload=data.subarray(pos)
+    if(!total||!payload.length||tooMany(total,payload))throw invalid()
+    return {mode,crc,counts:split5(mode,total),payloads:[payload],registry,v5:true}
+  }
   if(version===5){
     const flags=byte()
     if(flags&~7)throw Error('Unsupported Squish flags.')

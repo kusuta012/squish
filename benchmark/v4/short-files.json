@@ -1,0 +1,326 @@
+[
+ {
+  "mode": "fast",
+  "file": "story-500.txt",
+  "bytes": 500,
+  "tokens": 113,
+  "streams": 1,
+  "fileBytes": 87,
+  "sha256": "d485ff7d4bde055ddd31f976032f02453d13e54111e2fccbe2f3bf61a886d92e",
+  "encodeMs": 39.599999994039536,
+  "decodeMs": 128.60000000149012,
+  "decodeRuns": [
+   129.20000000298023,
+   128.60000000149012,
+   128.30000000447035
+  ],
+  "restored": true,
+  "chrome": "156.0.8078.4"
+ },
+ {
+  "mode": "fast",
+  "file": "story.txt",
+  "bytes": 3000,
+  "tokens": 702,
+  "streams": 5,
+  "fileBytes": 470,
+  "sha256": "2abbbb6ff8d6bdf4388d10c6f3190ec513fb8767380e4ce7d35bb8a200f785e3",
+  "encodeMs": 74.10000000149012,
+  "decodeMs": 209.70000000298023,
+  "decodeRuns": [
+   209.29999999701977,
+   209.70000000298023,
+   214.19999999552965
+  ],
+  "restored": true,
+  "chrome": "156.0.8078.4"
+ },
+ {
+  "mode": "fast",
+  "file": "wiki-10k.txt",
+  "bytes": 10240,
+  "tokens": 2187,
+  "streams": 17,
+  "fileBytes": 1639,
+  "sha256": "b6e068cb1cdf7bd56f7f2e2e1c0ec7d118942fa2ba11a0d2380660f4dc629067",
+  "encodeMs": 141.39999999850988,
+  "decodeMs": 266.6000000014901,
+  "decodeRuns": [
+   266.1000000014901,
+   266.6000000014901,
+   281.5
+  ],
+  "restored": true,
+  "chrome": "156.0.8078.4"
+ },
+ {
+  "mode": "fast",
+  "file": "py-10k.txt",
+  "bytes": 10240,
+  "tokens": 2756,
+  "streams": 21,
+  "fileBytes": 2061,
+  "sha256": "779d9a4ebeb5bd429eb8eb3770cccc239e8893beb6f484ec27ff8881e07f4806",
+  "encodeMs": 198.10000000149012,
+  "decodeMs": 329.3999999985099,
+  "decodeRuns": [
+   363.80000000447035,
+   325.79999999701977,
+   329.3999999985099
+  ],
+  "restored": true,
+  "chrome": "156.0.8078.4"
+ },
+ {
+  "mode": "fast",
+  "file": "wiki-30k.txt",
+  "bytes": 30720,
+  "tokens": 6722,
+  "streams": 32,
+  "fileBytes": 4987,
+  "sha256": "8fbe79cfc1563ebf4fc3398d2ecf88f1a6c1d993c8e993c16f7593fb254d4492",
+  "encodeMs": 490.5,
+  "decodeMs": 644.4000000059605,
+  "decodeRuns": [
+   662.6000000014901,
+   633.5,
+   644.4000000059605
+  ],
+  "restored": true,
+  "chrome": "156.0.8078.4"
+ },
+ {
+  "mode": "fast",
+  "file": "py-30k.txt",
+  "bytes": 30720,
+  "tokens": 8279,
+  "streams": 32,
+  "fileBytes": 5874,
+  "sha256": "c7e980599b477b68c54404a4dd8bcc52a8204b81ff3b37ae2331ef53aac6d728",
+  "encodeMs": 603.7999999970198,
+  "decodeMs": 797.4000000059605,
+  "decodeRuns": [
+   795,
+   797.4000000059605,
+   798
+  ],
+  "restored": true,
+  "chrome": "156.0.8078.4"
+ },
+ {
+  "mode": "balanced",
+  "file": "story-500.txt",
+  "bytes": 500,
+  "tokens": 113,
+  "streams": 1,
+  "fileBytes": 78,
+  "sha256": "48f5e7fdf70aec9386e196c0a9c282a4cf404c21d0cd48cf05912e23e92f53ef",
+  "encodeMs": 53.20000000298023,
+  "decodeMs": 256.5,
+  "decodeRuns": [
+   258.5,
+   256.5,
+   254.69999999552965
+  ],
+  "restored": true,
+  "chrome": "156.0.8078.4"
+ },
+ {
+  "mode": "balanced",
+  "file": "story.txt",
+  "bytes": 3000,
+  "tokens": 702,
+  "streams": 1,
+  "fileBytes": 372,
+  "sha256": "d4de7ff59ebebc4f3de685903a36190223c52ef66e6336334eb0330ee14b42a5",
+  "encodeMs": 245,
+  "decodeMs": 1952.3000000044703,
+  "decodeRuns": [
+   1957.2000000029802,
+   1951.1000000014901,
+   1952.3000000044703
+  ],
+  "restored": true,
+  "chrome": "156.0.8078.4"
+ },
+ {
+  "mode": "balanced",
+  "file": "wiki-10k.txt",
+  "bytes": 10240,
+  "tokens": 2187,
+  "streams": 2,
+  "fileBytes": 1194,
+  "sha256": "544b71f950ece44e002391a09a1956aff87542cd31e41195cae10a0249e420c7",
+  "encodeMs": 701.8000000044703,
+  "decodeMs": 3521.5,
+  "decodeRuns": [
+   3528.39999999851,
+   3521.5,
+   3519.60000000149
+  ],
+  "restored": true,
+  "chrome": "156.0.8078.4"
+ },
+ {
+  "mode": "balanced",
+  "file": "py-10k.txt",
+  "bytes": 10240,
+  "tokens": 2756,
+  "streams": 2,
+  "fileBytes": 1407,
+  "sha256": "0ab9e843e280953a6fbe5968455d8410c1275abcd542615f2522819ba0b7bde1",
+  "encodeMs": 919,
+  "decodeMs": 4671.60000000149,
+  "decodeRuns": [
+   4671.60000000149,
+   4661.70000000298,
+   4687.5999999940395
+  ],
+  "restored": true,
+  "chrome": "156.0.8078.4"
+ },
+ {
+  "mode": "balanced",
+  "file": "wiki-30k.txt",
+  "bytes": 30720,
+  "tokens": 6722,
+  "streams": 6,
+  "fileBytes": 3779,
+  "sha256": "9a7cb9aa2c841c2e4b308c594b8bc3b1c9338b1bafa9013920a87f65898a2ca0",
+  "encodeMs": 1794,
+  "decodeMs": 4657.79999999702,
+  "decodeRuns": [
+   4717.29999999702,
+   4654.10000000149,
+   4657.79999999702
+  ],
+  "restored": true,
+  "chrome": "156.0.8078.4"
+ },
+ {
+  "mode": "balanced",
+  "file": "py-30k.txt",
+  "bytes": 30720,
+  "tokens": 8279,
+  "streams": 8,
+  "fileBytes": 4277,
+  "sha256": "c2da16918d2b2cfae14263e866ec4317cbda8d85249e4c756a42cf444dfacf61",
+  "encodeMs": 2157.0999999940395,
+  "decodeMs": 4340.89999999851,
+  "decodeRuns": [
+   4406.70000000298,
+   4340,
+   4340.89999999851
+  ],
+  "restored": true,
+  "chrome": "156.0.8078.4"
+ },
+ {
+  "mode": "max",
+  "file": "story-500.txt",
+  "bytes": 500,
+  "tokens": 113,
+  "streams": 1,
+  "fileBytes": 69,
+  "sha256": "f7ad3b16e58219db67da111e3da1e89abfcea9762cdb007b3955bb9025bc636a",
+  "encodeMs": 168.70000000298023,
+  "decodeMs": 998.2000000029802,
+  "decodeRuns": [
+   998.2000000029802,
+   960.0999999940395,
+   1004.1000000014901
+  ],
+  "restored": true,
+  "chrome": "156.0.8078.4"
+ },
+ {
+  "mode": "max",
+  "file": "story.txt",
+  "bytes": 3000,
+  "tokens": 701,
+  "streams": 1,
+  "fileBytes": 309,
+  "sha256": "a8cd23134890e9e73e099c71724cfeecf3944f4ec1e33d0d235ebe4de0bffcdf",
+  "encodeMs": 826.2000000029802,
+  "decodeMs": 6476,
+  "decodeRuns": [
+   6476,
+   6511.79999999702,
+   6460.80000000447
+  ],
+  "restored": true,
+  "chrome": "156.0.8078.4"
+ },
+ {
+  "mode": "max",
+  "file": "wiki-10k.txt",
+  "bytes": 10240,
+  "tokens": 2288,
+  "streams": 1,
+  "fileBytes": 914,
+  "sha256": "d1acd07319883188953967b7c0333543c2bcf6388ae8322b40a37d7db99699a5",
+  "encodeMs": 3997.60000000149,
+  "decodeMs": 25930.39999999851,
+  "decodeRuns": [
+   24342.39999999851,
+   27122.39999999851,
+   25930.39999999851
+  ],
+  "restored": true,
+  "chrome": "156.0.8078.4"
+ },
+ {
+  "mode": "max",
+  "file": "py-10k.txt",
+  "bytes": 10240,
+  "tokens": 2793,
+  "streams": 1,
+  "fileBytes": 1131,
+  "sha256": "23fecc5b82d02e63fb8992ded8328818d111573f00dd46b9d3c7780bf7962d9d",
+  "encodeMs": 5338.79999999702,
+  "decodeMs": 30712.5,
+  "decodeRuns": [
+   30997.10000000149,
+   30712.5,
+   30596.69999999553
+  ],
+  "restored": true,
+  "chrome": "156.0.8078.4"
+ },
+ {
+  "mode": "max",
+  "file": "wiki-30k.txt",
+  "bytes": 30720,
+  "tokens": 7209,
+  "streams": 1,
+  "fileBytes": 2930,
+  "sha256": "258ae7ec78ee0b9e687c5e58751fe81b977f1a1620f87891b967f55e5b417cc2",
+  "encodeMs": 14852.59999999404,
+  "decodeMs": 80426.69999999553,
+  "decodeRuns": [
+   81129.80000000447,
+   80426.69999999553,
+   77433.70000000298
+  ],
+  "restored": true,
+  "chrome": "156.0.8078.4"
+ },
+ {
+  "mode": "max",
+  "file": "py-30k.txt",
+  "bytes": 30720,
+  "tokens": 8279,
+  "streams": 2,
+  "fileBytes": 3352,
+  "sha256": "d53761b68512bcdc7ef5e2ca180d6bb57c6fea3f1b48253cff69478bdc8c5271",
+  "encodeMs": 15359.39999999851,
+  "decodeMs": 52161.60000000149,
+  "decodeRuns": [
+   53099.20000000298,
+   52161.60000000149,
+   51650.09999999404
+  ],
+  "restored": true,
+  "chrome": "156.0.8078.4"
+ }
+]

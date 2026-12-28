@@ -3,13 +3,13 @@ import {test} from 'node:test'
 import {existsSync,readFileSync} from 'node:fs'
 import {openModel} from '../src/wasm.ts'
 import {BPE} from '../src/bpe.ts'
-import {bytes,compress,crc32,restore} from '../src/codec.ts'
-import {pack,unpack,choose,smallest,TOKENS4} from '../src/container.ts'
+import {bytes,crc32,restore} from '../src/codec.ts'
+import {compress4} from '../src/codec4.ts'
+import {pack,unpack,TOKENS4} from '../src/container.ts'
 import {textHash,textBytes} from '../src/links.ts'
 import {latest} from '../src/registry.ts'
 import {block4,decodeBytes4,DEFAULT_BINDING,V4CapacityError} from '../src/gpu/planner.ts'
 import {split4,openWasm4} from '../src/gpu/streams4.ts'
-import {brotliSource} from '../src/brotli.ts'
 
 // Version 5 files hold V4 streams. The layout tests need no model.
 let seed=7
@@ -68,56 +68,10 @@ test('version 5 rejects malformed files and packets',()=>{
 
 const meta=JSON.parse(readFileSync('golden/fast.json'))
 const read=f=>readFileSync('public/models/'+meta.modelId+'/'+f)
-const models=existsSync('public/models/'+meta.modelId+'/simd.wasm')&&existsSync('public/brotli.wasm')
-const skip=!models&&'needs the packed Fast model and public/brotli.wasm'
+const models=existsSync('public/models/'+meta.modelId+'/simd.wasm')
 async function runtime(){
-  brotliSource(async()=>readFileSync('public/brotli.wasm'))
   return {mode:'fast',tokenizer:new BPE(JSON.parse(read('tokenizer.json'))),wasm:await openModel(meta,read('simd.wasm'),read('model.bin'))}
 }
-
-test('the selector keeps version 3 on ties and takes a strictly smaller version 5',{skip},async()=>{
-  const rt=await runtime()
-  const text=readFileSync('benchmark/island.txt','utf8')
-  const v3=await smallest(bytes(text),await compress(rt,text,()=>{}))
-  assert.equal(v3[2],3)
-  for(const [delta,wins] of [[0,false],[-1,true],[1,false]]){
-    let restarted=0
-    const v4=async({counts})=>{
-      // Size the fake streams so the version 5 file is v3.length+delta.
-      const header=pack({mode:'fast',crc:0,counts,registry:latest('fast').index,v4:true,
-        payloads:counts.map(()=>Uint8Array.of(1))}).length-counts.length
-      const total=v3.length+delta-header
-      const payloads=counts.map((_,s)=>new Uint8Array(Math.floor((s+1)*total/counts.length)-Math.floor(s*total/counts.length)).fill(1))
-      return {tokens:[],payloads}
-    }
-    const {file,skipped}=await choose({...rt,v4},text,()=>{},undefined,{restart:()=>restarted++})
-    assert.equal(skipped,false)
-    assert.equal(file[2],wins?5:3,'delta '+delta)
-    assert.equal(file.length,v3.length+(wins?delta:0))
-    assert.equal(restarted,wins?1:0)
-  }
-})
-
-test('with v5Link false the link stays version 3 and the smaller version 5 file comes beside it',{skip},async()=>{
-  const rt=await runtime()
-  const text=readFileSync('benchmark/island.txt','utf8')
-  const v3=await smallest(bytes(text),await compress(rt,text,()=>{}))
-  for(const [delta,wins] of [[0,false],[-1,true]]){
-    let restarted=0
-    const v4=async({counts})=>{
-      const header=pack({mode:'fast',crc:0,counts,registry:latest('fast').index,v4:true,
-        payloads:counts.map(()=>Uint8Array.of(1))}).length-counts.length
-      const total=v3.length+delta-header
-      const payloads=counts.map((_,s)=>new Uint8Array(Math.floor((s+1)*total/counts.length)-Math.floor(s*total/counts.length)).fill(1))
-      return {tokens:[],payloads}
-    }
-    const result=await choose({...rt,v4},text,()=>{},undefined,{v5Link:false,restart:()=>restarted++})
-    assert.deepEqual(result.file,v3,'the link keeps version 3')
-    assert.equal(restarted,0,'version 3 marks stay on screen')
-    assert.equal(result.v5?.[2],wins?5:undefined,'delta '+delta)
-    if(wins)assert.equal(result.v5.length,v3.length-1)
-  }
-})
 
 test('low binding limit affects full files even after a passing two-lane probe',()=>{
   const limits={maxBufferSize:256*1024**2,maxStorageBufferBindingSize:128*1024**2}
@@ -143,26 +97,6 @@ test('the GPU buffer need reported before sharing matches decode capacity',()=>{
   }
 })
 
-test('only a V4 capacity error preserves the completed older winner',{skip},async()=>{
-  const rt=await runtime()
-  const text=readFileSync('benchmark/island.txt','utf8')
-  const expected=await choose(rt,text,()=>{})
-  const run=error=>choose({...rt,v4:async()=>{throw error}},text,()=>{})
-  assert.deepEqual(await run(new V4CapacityError()),expected)
-  await assert.rejects(run(new Error('coder mismatch')),/coder mismatch/)
-})
-
-test('the selector keeps plain files that beat version 5',{skip},async()=>{
-  const rt=await runtime()
-  const text='x7#Qz!9@pL'
-  const v4=async({counts})=>({tokens:[],payloads:counts.map(()=>new Uint8Array(100))})
-  const {file}=await choose({...rt,v4},text,()=>{})
-  assert.equal(file[2],2)
-  // Empty text is stored without running either model.
-  const empty=await choose({...rt,v4:()=>{throw Error('ran')}},'',()=>{})
-  assert.deepEqual([...empty.file.subarray(0,4)],[83,81,2,0])
-})
-
 // End to end on the real V4 WASM engine: compress, pack, unpack, restore.
 const wasm4='.models/v4/wasm/fast/'
 test('Fast V4 text survives a version 5 file on WASM',
@@ -171,9 +105,9 @@ test('Fast V4 text survives a version 5 file on WASM',
   const run=await openWasm4(JSON.parse(read('manifest.json')),readFileSync(wasm4+'simd.wasm'),read('model.bin'),readFileSync(wasm4+'rope.bin'))
   const host={...rt,v4:async request=>run(request)}
   const text=readFileSync('benchmark/island.txt','utf8')
-  const shown=[]
-  const {file}=await choose(host,text,marks=>shown.push(...marks),undefined,{restart:()=>{shown.length=0}})
-  assert.equal(file[2],5,'V4 should beat V3 on prose')
+  const {packet:packed,marks:shown}=await compress4(host,text)
+  const file=pack(packed)
+  assert.equal(file[2],5)
   const packet=unpack(file)
   assert.equal(packet.counts.length,split4('fast',rt.tokenizer.encode(text).length).length)
   assert.equal(packet.crc,crc32(bytes(text)))

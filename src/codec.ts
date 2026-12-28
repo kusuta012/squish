@@ -7,6 +7,7 @@ import { parse, Weaver, type Item, type Match } from './longrange.ts'
 // container.ts imports this module too; pack is only used inside functions.
 import { pack } from './container.ts'
 import { restore4 } from './codec4.ts'
+import { restore5 } from './codec5.ts'
 
 export const CHUNKS=[128,192,256,384] as const
 export type Profile='share'|'desktop'
@@ -20,16 +21,17 @@ export interface Packet {
   // Version 5: the V4 model codes one contiguous stream per entry of
   // counts (split4), with shared adaptation across streams.
   v4?:true
+  v5?:true
 }
 export type Mark={ id:number, freq:number }
 // How every chunk of a packet is modelled: the R1 mixer and the R2 prefix.
-// V4 tokens depend on every earlier token of every stream, so the heatmap
-// cannot re-score one of them on its own.
-export interface Context { mixed:boolean, prefix:readonly number[], v4?:boolean }
+// V4 and V5 tokens depend on every earlier token of every stream, so the
+// heatmap cannot re-score one of them on its own.
+export interface Context { mixed:boolean, prefix:readonly number[], model?:'V4'|'V5' }
 export const context=(packet:Packet):Context=>({
   mixed:packet.mixed??false,
   prefix:packet.registry===undefined?[]:entry(packet.registry).prefix,
-  ...(packet.v4?{v4:true}:{}),
+  ...(packet.v4?{model:'V4'}:packet.v5?{model:'V5'}:{}),
 })
 export type Progress=(items:Item[],bytes:number)=>void
 export const bits=(frequency:number)=>-Math.log2(frequency/TOTAL)
@@ -110,9 +112,9 @@ export function chunkLength(tokens:number,profile:Profile){
 // Default: use the match selector. true compares both model candidates,
 // false omits matches, and 'always' forces matches when present (goldens).
 // minimum: shortest match the encoder takes (the format allows MIN and up).
-// v5: also build a version 5 (V4) candidate when the runtime has V4 open.
-// v5Link false: a smaller version 5 file is returned beside the winner
-// (for the download) instead of replacing it (the link stays version 3).
+// v5: also build a V5 (version 6) candidate when the runtime has V5 open.
+// v5Link false: a smaller V5 file is returned beside the winner (for
+// the download) instead of replacing it (the link stays version 3).
 export interface Options { profile?:Profile, format?:2|3, longRange?:boolean|'always', minimum?:number, restart?:()=>void, v5?:boolean, v5Link?:boolean }
 type Counts=(counts:number[],ctx:Context)=>void
 
@@ -261,9 +263,10 @@ async function code(rt:Runtime,input:Uint8Array,ids:number[],show:Progress,onCou
   return packet
 }
 
-// decoded (V4 only): tokens decoded so far across all lanes, for progress.
+// decoded (V4 and V5): tokens decoded so far across all lanes, for progress.
 export async function restore(rt:Runtime,packet:Packet,show:Progress,decoded?:(count:number)=>void) {
   if(packet.v4)return restore4(rt,packet,show,decoded)
+  if(packet.v5)return restore5(rt,packet,show,decoded)
   const {counts,payloads}=packet
   if(rt.mode!==packet.mode||counts.length!==payloads.length)throw Error('Wrong model or incomplete data')
   const {mixed,prefix}=context(packet)

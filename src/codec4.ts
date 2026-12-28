@@ -9,7 +9,7 @@ import type { Mode } from './runtime.ts'
 export interface Host4 { mode:Mode, tokenizer:Pick<BPE,'encode'|'decode'>, v4?:Runner4 }
 type Show=(marks:Mark[],bytes:number)=>void
 
-function ordered(counts:number[],show?:Show,decoded?:(count:number)=>void) {
+export function ordered(counts:number[],show?:Show,decoded?:(count:number)=>void) {
   const lanes=counts.map(()=>[] as Mark[])
   let lane=0, shown=0, total=0
   return {

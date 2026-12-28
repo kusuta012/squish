@@ -19,20 +19,20 @@ const byte = new Map(alphabet.map((c,i) => [c,i]))
 const pieces = /'s|'t|'re|'ve|'m|'ll|'d| ?\p{L}+| ?\p{N}+| ?[^\p{White_Space}\p{L}\p{N}]+|\p{White_Space}+(?!\P{White_Space})|\p{White_Space}+/gu
 
 export class BPE {
-  private vocab: Record<string, number>
+  private vocab: Record<string, number> | undefined
   private ranks = new Map<string, number>()
   private added = new Map<string, number>()
   private raw: Uint8Array[] = []
+  private keys: string[] = []
+  private data: TokenizerFile['model']
   private split: RegExp
   private digits: boolean
   private escape: number | undefined
 
   constructor(data: TokenizerFile) {
     this.digits = data.pre_tokenizer.type === 'Sequence'
-    this.vocab = Object.assign(Object.create(null),data.model.vocab)
-    for (const [key,id] of Object.entries(this.vocab))
-      this.raw[id] = Uint8Array.from([...key], c => byte.get(c)!)
-    data.model.merges.forEach((pair,i) => this.ranks.set(pair,i))
+    this.data = data.model
+    for (const key in data.model.vocab) this.keys[data.model.vocab[key]!] = key
     for (const {id,content} of data.added_tokens) {
       this.raw[id] = utf8.encode(content)
       this.added.set(content,id)
@@ -42,7 +42,19 @@ export class BPE {
     this.split = new RegExp('(' + alternatives.join('|') + ')', 'u')
   }
 
+  private bytesOf(id: number) {
+    const key = this.keys[id]
+    return this.raw[id] ?? (key === undefined ? undefined : this.raw[id] = Uint8Array.from([...key], c => byte.get(c)!))
+  }
+
+  private tables() {
+    if (this.vocab) return this.vocab
+    this.data.merges.forEach((pair,i) => this.ranks.set(pair,i))
+    return this.vocab = Object.assign(Object.create(null),this.data.vocab) as Record<string, number>
+  }
+
   private merge(piece: string, out: number[]) {
+    const vocab = this.tables()
     let tokens = Array.from(utf8.encode(piece), b => alphabet[b]!)
     while (tokens.length > 1) {
       let best = Infinity
@@ -68,7 +80,7 @@ export class BPE {
       tokens = next
     }
     for (const key of tokens) {
-      const id = this.vocab[key]
+      const id = vocab[key]
       if (id !== undefined) out.push(id)
       else if (this.escape !== undefined && byte.has(key)) out.push(this.escape,byte.get(key)!)
       else throw new Error('Unknown BPE symbol')
@@ -95,7 +107,7 @@ export class BPE {
   // A single stream can cross chunk boundaries or split a UTF-8 code point.
   // Attribute an escaped byte to the second token of the pair.
   tokenLabel(id:number) {
-    const bytes=this.raw[id]
+    const bytes=this.bytesOf(id)
     if(!bytes)return 'ID '+id
     try { return decoder.decode(bytes) }
     catch {return Array.from(bytes,b=>'\\x'+b.toString(16).padStart(2,'0')).join('')}
@@ -107,7 +119,7 @@ export class BPE {
       if (escaping) {
         escaping = false
         if (id !== this.escape) {
-          if (!alphabet[id] || this.vocab[alphabet[id]!] !== undefined)
+          if (!alphabet[id] || Object.hasOwn(this.data.vocab,alphabet[id]!))
             throw new RangeError('Invalid byte escape')
           yield Uint8Array.of(id)
           continue
@@ -117,7 +129,7 @@ export class BPE {
         yield new Uint8Array()
         continue
       }
-      const data = this.raw[id]
+      const data = this.bytesOf(id)
       if (!data) throw new RangeError('Unknown token ID')
       yield data
     }

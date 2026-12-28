@@ -8,9 +8,9 @@ test('only verified bytes enter the cache and corrupt hits are replaced',async()
   let value=null, reads=0
   const cache={match:async()=>value?.clone(),put:async(_,response)=>{value=response},delete:async()=>{value=null}}
   const url=new URL('https://example.test/models/id/')
-  // parts.json falls through to the HTML fallback a static host may serve.
+  // Both manifests fall through to the HTML fallback a static host may serve.
   const read=cachedReader(url,{'model.bin':await sha256(bytes)},async()=>cache,async target=>{
-    if(target.href.endsWith('parts.json'))return new Response('<!doctype html>',{headers:{'Content-Type':'text/html'}})
+    if(target.href.endsWith('.json'))return new Response('<!doctype html>',{headers:{'Content-Type':'text/html'}})
     reads++
     return new Response(bytes)
   })
@@ -80,11 +80,11 @@ test('split weights download in parallel, join and verify before caching under m
   const requests=[],messages=[]
   const read=cachedReader(base,{'model.bin':await sha256(data)},async()=>cache,host(files,requests),s=>messages.push(s))
   assert.deepEqual(await read('model.bin'),data)
-  assert.deepEqual(requests.toSorted(),['model.bin.000','model.bin.001','model.bin.002','parts.json'])
+  assert.deepEqual(requests.toSorted(),['gzip.json','model.bin.000','model.bin.001','model.bin.002','parts.json'])
   assert.ok(messages.some(m=>m.includes('100% of')))
   assert.deepEqual(new Uint8Array(await store.get(base+'model.bin').clone().arrayBuffer()),data)
   assert.deepEqual(await read('model.bin'),data)
-  assert.equal(requests.length,4)
+  assert.equal(requests.length,5)
   // Wrong sizes, a failed part, a corrupt join and a broken manifest never reach the cache.
   store.clear()
   const cases=[[{...files,'model.bin.001':data.slice(4,9)},/interrupted/],[{...files,'model.bin.002':data.slice(8,9)},/interrupted/],
